@@ -1,0 +1,41 @@
+version: 1
+checks:
+  lint:
+    cmd: golangci-lint run
+    trigger: [presubmit, postsubmit]
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  test:
+    cmd: go test -race ./...
+    timeout: 10m
+    trigger: [presubmit, postsubmit]
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  integration:
+    environment: redis
+    cmd: go test -tags integration -run Redis ./...
+    timeout: 10m
+    trigger: [presubmit, postsubmit]
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  build:
+    needs: [lint, test]
+    cmd: go build -trimpath -o dist/shortlink .
+    trigger: [presubmit, postsubmit]
+    vars:
+      CGO_ENABLED: "0"
+    foreach:
+      - name: linux-amd64
+        vars: {GOOS: linux, GOARCH: amd64}
+      - name: linux-arm64
+        vars: {GOOS: linux, GOARCH: arm64}
+      - name: darwin-arm64
+        vars: {GOOS: darwin, GOARCH: arm64}
+    outputs:
+      shortlink:
+        path: dist
+    network:
+      egress: [proxy.golang.org, sum.golang.org]

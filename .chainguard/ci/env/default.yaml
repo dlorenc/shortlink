@@ -1,0 +1,7 @@
+version: 1
+environment:
+  # build-base provides the C compiler that `go test -race` needs, and git lets
+  # `go build` stamp the commit into the binary.
+  packages: [build-base, git, go-1.26, golangci-lint]
+# The same size and architecture as GitHub's ubuntu-latest.
+resources: medium-amd64
