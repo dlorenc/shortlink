@@ -1,6 +1,6 @@
 version: 1
 environment:
-  packages: [build-base, go-1.26, libvips-dev, pkgconf]
+  packages: [build-base, go-1.26, libvips-dev, pkgconf, ffmpeg-9.1]
   services: [redis]
   caches:
     gobuild: {}
