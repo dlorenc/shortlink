@@ -1,0 +1,7 @@
+version: 1
+name: redis
+packages: [busybox, redis-8.12, redis-cli-8.12]
+cmd: [sh, ./redis.sh]
+timeout: 60s
+exports:
+  REDIS_ADDR: 127.0.0.1:6379

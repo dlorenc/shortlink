@@ -1,0 +1,7 @@
+version: 1
+environment:
+  packages: [build-base, go-1.26, libvips-dev, pkgconf]
+  services: [redis]
+  caches:
+    gobuild: {}
+    gomod: {}

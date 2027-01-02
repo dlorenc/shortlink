@@ -1,0 +1,10 @@
+version: 1
+environment:
+  # build-base and libvips-dev are for cgo. git lets `go build` stamp the
+  # commit into the binary.
+  packages: [build-base, git, go-1.26, golangci-lint, libvips-dev, pkgconf]
+  caches:
+    gobuild: {}
+    gomod: {}
+# The same size and architecture as GitHub's ubuntu-latest.
+resources: medium-amd64

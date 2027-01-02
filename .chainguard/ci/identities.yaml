@@ -1,0 +1,19 @@
+version: 1
+trust:
+  groups:
+    maintainers:
+      github:
+        user: {dlorenc: 1714486}
+  subrings:
+    maintainer:
+      authors: [maintainers]
+  github_token: 1.maintainer
+  # Runs on main write `trunk`. The maintainer's pull requests start from a
+  # read-only copy of it. Other pull requests, such as from forks, get no cache.
+  cache:
+    trunk:
+      rings: [2]
+    maintainer:
+      rings: [1.maintainer]
+      seed: trunk
+identities: {}
