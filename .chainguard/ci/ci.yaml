@@ -1,0 +1,32 @@
+version: 1
+checks:
+  lint:
+    cmd: golangci-lint run
+    trigger: [presubmit, postsubmit]
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  test:
+    cmd: go test -race ./...
+    timeout: 10m
+    trigger: [presubmit, postsubmit]
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  integration:
+    environment: redis
+    cmd: go test -tags integration -run Redis ./...
+    timeout: 10m
+    trigger: [presubmit, postsubmit]
+    network:
+      egress: [proxy.golang.org, sum.golang.org]
+
+  build:
+    needs: [lint, test]
+    cmd: go build -trimpath -o dist/shortlink .
+    trigger: [presubmit, postsubmit]
+    outputs:
+      shortlink:
+        path: dist
+    network:
+      egress: [proxy.golang.org, sum.golang.org]

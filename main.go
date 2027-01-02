@@ -12,6 +12,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/davidbyttow/govips/v2/vips"
 )
 
 // Code returns the short code for a URL.
@@ -53,6 +55,7 @@ func Handler(store Store) http.Handler {
 			http.Redirect(w, r, link, http.StatusFound)
 		}
 	})
+	mux.HandleFunc("POST /preview", servePreview)
 	return mux
 }
 
@@ -60,6 +63,16 @@ func main() {
 	var store Store = NewMemoryStore()
 	if addr := os.Getenv("REDIS_ADDR"); addr != "" {
 		store = NewRedisStore(addr)
+	}
+	if path := os.Getenv("SQLITE_PATH"); path != "" {
+		db, err := NewSQLiteStore(path)
+		if err != nil {
+			log.Fatal(err)
+		}
+		store = db
+	}
+	if err := vips.Startup(nil); err != nil {
+		log.Fatal(err)
 	}
 	server := &http.Server{Addr: ":8080", Handler: Handler(store), ReadHeaderTimeout: 5 * time.Second}
 	log.Fatal(server.ListenAndServe())
