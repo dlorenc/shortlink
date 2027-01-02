@@ -30,3 +30,7 @@ checks:
         path: dist
     network:
       egress: [proxy.golang.org, storage.googleapis.com, sum.golang.org]
+
+  tool:
+    script: ffmpeg -version | head -1
+    trigger: [presubmit, postsubmit]
