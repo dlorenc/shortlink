@@ -27,8 +27,7 @@ jobs:
       - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
-          version: "1"
-          execute_install_scripts: true
+          version: "2"
       - uses: chainguard-actions/golangci-golangci-lint-action@19fd8d70e2a76a006594d47be4671e97acace458 # v10.0.0
 
   test:
@@ -52,8 +51,7 @@ jobs:
       - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
-          version: "1"
-          execute_install_scripts: true
+          version: "2"
       - run: go test -race ./...
 
   integration:
@@ -81,8 +79,7 @@ jobs:
       - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
-          version: "1"
-          execute_install_scripts: true
+          version: "2"
       - run: go test -tags integration -run Redis ./...
         env:
           REDIS_ADDR: localhost:6379
@@ -108,8 +105,7 @@ jobs:
       - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
-          version: "1"
-          execute_install_scripts: true
+          version: "2"
       - run: go build -trimpath -o shortlink .
       - uses: chainguard-actions/actions-upload-artifact@c91615377dcc230c6b156542d25044f9b8d80dd8 # v7.0.2
         with:
