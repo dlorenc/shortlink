@@ -4,14 +4,14 @@ checks:
     cmd: golangci-lint run
     trigger: [presubmit, postsubmit]
     network:
-      egress: [proxy.golang.org, sum.golang.org]
+      egress: [proxy.golang.org, storage.googleapis.com, sum.golang.org]
 
   test:
     cmd: go test -race ./...
     timeout: 10m
     trigger: [presubmit, postsubmit]
     network:
-      egress: [proxy.golang.org, sum.golang.org]
+      egress: [proxy.golang.org, storage.googleapis.com, sum.golang.org]
 
   integration:
     environment: redis
@@ -19,7 +19,7 @@ checks:
     timeout: 10m
     trigger: [presubmit, postsubmit]
     network:
-      egress: [proxy.golang.org, sum.golang.org]
+      egress: [proxy.golang.org, storage.googleapis.com, sum.golang.org]
 
   build:
     needs: [lint, test]
@@ -29,4 +29,4 @@ checks:
       shortlink:
         path: dist
     network:
-      egress: [proxy.golang.org, sum.golang.org]
+      egress: [proxy.golang.org, storage.googleapis.com, sum.golang.org]

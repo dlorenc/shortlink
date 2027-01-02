@@ -24,7 +24,7 @@ jobs:
           restore-keys: |
             tuned-lint-${{ hashFiles('go.sum') }}-
             tuned-lint-
-      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@4472b689d5ce195b740484295e13400971b616c3 # main
+      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
           version: "1"
@@ -49,7 +49,7 @@ jobs:
           restore-keys: |
             tuned-test-${{ hashFiles('go.sum') }}-
             tuned-test-
-      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@4472b689d5ce195b740484295e13400971b616c3 # main
+      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
           version: "1"
@@ -78,7 +78,7 @@ jobs:
           restore-keys: |
             tuned-integration-${{ hashFiles('go.sum') }}-
             tuned-integration-
-      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@4472b689d5ce195b740484295e13400971b616c3 # main
+      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
           version: "1"
@@ -105,7 +105,7 @@ jobs:
           restore-keys: |
             tuned-build-${{ hashFiles('go.sum') }}-
             tuned-build-
-      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@4472b689d5ce195b740484295e13400971b616c3 # main
+      - uses: chainguard-actions/awalsh128-cache-apt-pkgs-action@0ed5a70592dd57deaa5115bafaf979251221172d # v2.1.1
         with:
           packages: libvips-dev
           version: "1"
