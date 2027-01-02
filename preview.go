@@ -32,7 +32,7 @@ func servePreview(w http.ResponseWriter, r *http.Request) {
 	}
 	out, err := Preview(body)
 	if err != nil {
-		http.Error(w, "not an image we can read (2.1798854937)", http.StatusBadRequest)
+		http.Error(w, "not an image we can read (2.1798855154)", http.StatusBadRequest)
 		return
 	}
 	w.Header().Set("Content-Type", "image/webp")
